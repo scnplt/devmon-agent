@@ -3,7 +3,7 @@
 # identical. Dependabot's docker ecosystem watches a pinned digest and opens a PR
 # when the tag moves, so the pin does not rot silently. The tag is kept next to
 # the digest for readability only — Docker resolves the digest and ignores it.
-FROM golang:1.27-alpine@sha256:d200d2dd76b03a99b52651fd1325aff7dcd35422c35c01bac56571b0507f3deb AS build
+FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS build
 
 # GOTOOLCHAIN=local, not the default `auto`. go.mod requires go 1.26.9, bumped
 # for the October 2026 standard-library advisories (GO-2026-6599 through
