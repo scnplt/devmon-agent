@@ -24,6 +24,12 @@ its contract. Upgrading is an image-tag bump.
 
 - Updated Go dependencies, refreshed the Go builder image, and updated CI actions.
 
+### Security
+
+- Require Go 1.26.12 in CI so `govulncheck` analyzes the release against the
+  patched standard library. Go 1.26.9 reported reachable `net/http` and
+  `crypto/x509` vulnerabilities fixed in Go 1.26.10–1.26.12.
+
 ## [0.7.1] - 2026-10-15
 
 A maintenance release. No variable was added or removed, no route changed its
