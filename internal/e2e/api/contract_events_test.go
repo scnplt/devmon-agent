@@ -372,22 +372,39 @@ func TestEventStreamSupersedesOnlySameDevice(t *testing.T) {
 	if second.Status != http.StatusOK {
 		t.Fatalf("open second event stream (device A): status = %d, want %d; body = %s", second.Status, http.StatusOK, second.Body)
 	}
-
-	// The evicted first stream must receive exactly one terminal error frame
-	// carrying the "do not retry" message, then close on its own.
-	termFrames := collectFrames(t, first, 1, 10*time.Second)
-	if termFrames[0].Event != "error" {
-		t.Fatalf("first stream's terminal frame event = %q, want %q", termFrames[0].Event, "error")
+	var termFrame *harness.SSEFrame
+	timeout := time.After(10 * time.Second)
+	for termFrame == nil {
+		select {
+		case frame, ok := <-first.Frames:
+			if !ok {
+				t.Fatalf("first stream closed before its superseded error frame (Err = %v)", first.Err())
+			}
+			switch frame.Event {
+			case "health":
+				decodeContainerEvent(t, frame.Data)
+			case "error":
+				termFrame = &frame
+			default:
+				t.Fatalf("first stream frame event = %q before superseded error, want %q or %q", frame.Event, "health", "error")
+			}
+		case <-timeout:
+			t.Fatal("timed out waiting for first stream's superseded error frame")
+		}
 	}
+
 	var termBody wireEventStreamError
-	if err := json.Unmarshal(termFrames[0].Data, &termBody); err != nil {
-		t.Fatalf("decode first stream's terminal frame data: %v; data = %s", err, termFrames[0].Data)
+	if err := json.Unmarshal(termFrame.Data, &termBody); err != nil {
+		t.Fatalf("decode first stream's terminal error frame data: %v; data = %s", err, termFrame.Data)
 	}
 	const wantSupersededMsg = "event stream superseded"
 	if termBody.Error != wantSupersededMsg {
 		t.Errorf("first stream's terminal error = %q, want %q", termBody.Error, wantSupersededMsg)
 	}
 	first.WaitClosed(t, 10*time.Second)
+	if frame, ok := <-first.Frames; ok {
+		t.Errorf("first stream sent frame %q after its terminal error", frame.Event)
+	}
 
 	// The newer, second stream gets a fresh snapshot of its own.
 	secondFrames := collectFrames(t, second, 1, 10*time.Second)
