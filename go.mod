@@ -1,6 +1,6 @@
 module github.com/scnplt/devmon-agent
 
-go 1.26.9
+go 1.26.12
 
 require (
 	github.com/containerd/errdefs v1.0.0

@@ -5,7 +5,7 @@
 # the digest for readability only — Docker resolves the digest and ignores it.
 FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 
-# GOTOOLCHAIN=local, not the default `auto`. go.mod requires go 1.26.9, bumped
+# GOTOOLCHAIN=local, not the default `auto`. go.mod requires go 1.26.12, bumped
 # for the October 2026 standard-library advisories (GO-2026-6599 through
 # GO-2026-6617), as 1.26.5 was for GO-2026-5856. Under `auto`, a base image
 # that has drifted below that requirement does not fail the build — Go quietly
