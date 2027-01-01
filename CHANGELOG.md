@@ -15,6 +15,15 @@ moved.
 
 ## [Unreleased]
 
+## [0.7.2] - 2027-01-01
+
+A maintenance release. No variable was added or removed, and no route changed
+its contract. Upgrading is an image-tag bump.
+
+### Internal
+
+- Updated Go dependencies, refreshed the Go builder image, and updated CI actions.
+
 ## [0.7.1] - 2026-10-15
 
 A maintenance release. No variable was added or removed, no route changed its
@@ -630,7 +639,8 @@ First public release — the full surface.
 
 [#120]: https://github.com/scnplt/devmon-agent/issues/120
 
-[Unreleased]: https://github.com/scnplt/devmon-agent/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/scnplt/devmon-agent/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/scnplt/devmon-agent/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/scnplt/devmon-agent/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/scnplt/devmon-agent/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/scnplt/devmon-agent/compare/v0.5.1...v0.6.0
